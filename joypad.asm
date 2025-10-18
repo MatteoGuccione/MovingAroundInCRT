@@ -12,16 +12,12 @@ start:
     STY $0002
 
     ; down
-    LDY #%00001111 ;
+    LDY #%00010000 ;
     STY $0003
-    LDY #%00000001 ;
-    STY $0004
 
     ;up
     LDY #%11110000 ;
-    STY $0005
-    LDY #%11111111 ;
-    STY $0006
+    STY $0004
 
 ;#%00000001 up
 ;#%00000010 down
@@ -41,20 +37,19 @@ loop:
     LDA $4000 ;read joypad
     AND #%00001000
     BNE right
+    JMP loop
+    
 black:
     LDA #$00
     STA $0200,X
-    JMP loop
+    RTI
 
 up:
     LDA #$00
     STA $0200,X
     CLC
     LDA $0001
-    ADC $0006
-    STA $0001
-    LDA $0001
-    ADC $0005
+    ADC $0004
     STA $0001
     LDA #$02
     LDX $0001
@@ -68,9 +63,6 @@ down:
     CLC
     LDA $0001
     ADC $0003
-    STA $0001
-    LDA $0001
-    ADC $0004
     STA $0001
     LDA #$02
     LDX $0001
